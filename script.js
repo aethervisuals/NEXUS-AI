@@ -64,3 +64,57 @@ const loadingTimer = setInterval(() => {
         }, 400);
     }
 }, 50);
+// NEXUS AI CHAT MANAGER
+
+const newChatButton = document.getElementById("new-chat");
+const chatHistory = document.getElementById("chat-history");
+
+let chats = [];
+let currentChat = null;
+
+function createNewChat() {
+    const chat = {
+        id: Date.now(),
+        title: "Новый чат",
+        messages: []
+    };
+
+    chats.push(chat);
+    currentChat = chat;
+
+    chatArea.innerHTML = "";
+    welcome.style.display = "none";
+
+    updateChatHistory();
+}
+
+function updateChatHistory() {
+    chatHistory.innerHTML = "";
+
+    chats.forEach(chat => {
+        const item = document.createElement("button");
+
+        item.textContent = chat.title;
+        item.className = "history-item";
+
+        item.addEventListener("click", () => {
+            openChat(chat.id);
+        });
+
+        chatHistory.appendChild(item);
+    });
+}
+
+function openChat(id) {
+    currentChat = chats.find(chat => chat.id === id);
+
+    chatArea.innerHTML = "";
+
+    currentChat.messages.forEach(message => {
+        addMessage(message.text, message.sender);
+    });
+
+    welcome.style.display = "none";
+}
+
+newChatButton.addEventListener("click", createNewChat);
