@@ -158,6 +158,20 @@ function restoreChats() {
     updateChatHistory();
 
     if (chats.length > 0) {
+        currentChat = chats[chats.length - 1];
+
+        openChat(currentChat.id);
+
+        console.log("NEXUS AI: История восстановлена.");
+    } else {
+        console.log("NEXUS AI: История пока пуста.");
+    }
+}
+
+restoreChats();
+    updateChatHistory();
+
+    if (chats.length > 0) {
         console.log("NEXUS AI: История чатов загружена.");
     } else {
         console.log("NEXUS AI: История пока пуста.");
