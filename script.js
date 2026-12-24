@@ -152,3 +152,16 @@ function openChat(id) {
 }
 
 newChatButton.addEventListener("click", createNewChat);
+// RESTORE SAVED CHATS
+
+function restoreChats() {
+    updateChatHistory();
+
+    if (chats.length > 0) {
+        console.log("NEXUS AI: История чатов загружена.");
+    } else {
+        console.log("NEXUS AI: История пока пуста.");
+    }
+}
+
+restoreChats();
