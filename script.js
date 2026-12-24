@@ -1,14 +1,44 @@
 
+// NEXUS AI - MAIN SYSTEM
+
 const input = document.querySelector(".chat input");
 const sendButton = document.querySelector(".chat button");
 const welcome = document.querySelector(".welcome");
+
+const newChatButton = document.getElementById("new-chat");
+const chatHistory = document.getElementById("chat-history");
+
+const splash = document.getElementById("splash");
+const progress = document.getElementById("splash-progress");
+
+// CHAT AREA
 
 const chatArea = document.createElement("div");
 chatArea.className = "messages";
 welcome.after(chatArea);
 
+// MEMORY
+
+let chats = [];
+
+try {
+    chats = JSON.parse(localStorage.getItem("nexus_chats")) || [];
+    if (!Array.isArray(chats)) chats = [];
+} catch (error) {
+    chats = [];
+}
+
+let currentChat = null;
+
+function saveChats() {
+    localStorage.setItem("nexus_chats", JSON.stringify(chats));
+}
+
+// DISPLAY MESSAGE
+
 function addMessage(text, sender) {
     const message = document.createElement("div");
+
     message.className = "message " + sender;
     message.textContent = text;
 
@@ -16,95 +46,7 @@ function addMessage(text, sender) {
     chatArea.scrollTop = chatArea.scrollHeight;
 }
 
-function sendMessage() {
-    const text = input.value.trim();
-
-    if (!text) return;
-
-    if (!currentChat) {
-        createNewChat();
-    }
-
-    addMessage(text, "user");
-
-    currentChat.messages.push({
-        text: text,
-        sender: "user"
-    });
-
-    if (currentChat.messages.length === 1) {
-        currentChat.title = text.slice(0, 20);
-        updateChatHistory();
-    }
-
-    input.value = "";
-
-    setTimeout(() => {
-        const answer =
-            "Я получил твоё сообщение. Логическое ядро NEXUS AI готовится к работе.";
-
-        addMessage(answer, "ai");
-
-        currentChat.messages.push({
-            text: answer,
-            sender: "ai"
-        });localStorage.setItem("nexus_chats", JSON.stringify(chats));
-    }, 700);
-}
-    const text = input.value.trim();
-
-    if (!text) return;
-
-    addMessage(text, "user");
-    input.value = "";
-
-    setTimeout(() => {
-        addMessage(
-            "Я получил твоё сообщение. Логическое ядро NEXUS AI готовится к работе.",
-            "ai"
-        );
-    }, 700);
-}
-
-sendButton.addEventListener("click", sendMessage);
-
-input.addEventListener("keydown", (event) => {
-    if (event.key === "Enter") {
-        sendMessage();
-    }
-});
-// NEXUS AI SYSTEM STARTUP
-
-const splash = document.getElementById("splash");
-const progress = document.getElementById("splash-progress");
-
-let loading = 0;
-
-const loadingTimer = setInterval(() => {
-    loading += 2;
-
-    progress.style.width = loading + "%";
-
-    if (loading >= 100) {
-        clearInterval(loadingTimer);
-
-        setTimeout(() => {
-            splash.style.opacity = "0";
-
-            setTimeout(() => {
-                splash.style.display = "none";
-            }, 600);
-
-        }, 400);
-    }
-}, 50);
-// NEXUS AI CHAT MANAGER
-
-const newChatButton = document.getElementById("new-chat");
-const chatHistory = document.getElementById("chat-history");
-
-let chats = JSON.parse(localStorage.getItem("nexus_chats")) || [];
-let currentChat = null;
+// CREATE CHAT
 
 function createNewChat() {
     const chat = {
@@ -114,42 +56,63 @@ function createNewChat() {
     };
 
     chats.push(chat);
-    currentChat = chat;localStorage.setItem("nexus_chats", JSON.stringify(chats));
+    currentChat = chat;
 
-    chatArea.innerHTML = "";
     welcome.style.display = "none";
+    chatArea.innerHTML = "";
 
-    function updateChatHistory() {
+    saveChats();
+    updateChatHistory();
+}
+
+// CHAT HISTORY
+
+function updateChatHistory() {
     chatHistory.innerHTML = "";
 
     chats.forEach(chat => {
-        const item = document.createElement("div");
-        item.className = "history-row";
+        const row = document.createElement("div");
+        row.className = "history-row";
 
         const openButton = document.createElement("button");
-        openButton.textContent = chat.title;
         openButton.className = "history-item";
+        openButton.textContent = chat.title;
 
         openButton.addEventListener("click", () => {
             openChat(chat.id);
         });
 
         const deleteButton = document.createElement("button");
-        deleteButton.textContent = "×";
         deleteButton.className = "delete-chat";
+        deleteButton.textContent = "×";
 
         deleteButton.addEventListener("click", () => {
             deleteChat(chat.id);
         });
 
-        item.appendChild(openButton);
-        item.appendChild(deleteButton);
+        row.appendChild(openButton);
+        row.appendChild(deleteButton);
 
-        chatHistory.appendChild(item);
+        chatHistory.appendChild(row);
     });
-
-    localStorage.setItem("nexus_chats", JSON.stringify(chats));
 }
+
+// OPEN CHAT
+
+function openChat(id) {
+    currentChat = chats.find(chat => chat.id === id);
+
+    if (!currentChat) return;
+
+    welcome.style.display = "none";
+    chatArea.innerHTML = "";
+
+    currentChat.messages.forEach(message => {
+        addMessage(message.text, message.sender);
+    });
+}
+
+// DELETE CHAT
 
 function deleteChat(id) {
     chats = chats.filter(chat => chat.id !== id);
@@ -160,89 +123,93 @@ function deleteChat(id) {
         welcome.style.display = "block";
     }
 
+    saveChats();
     updateChatHistory();
 }
-}localStorage.setItem("nexus_chats", JSON.stringify(chats));
 
-function updateChatHistory() {
-    chatHistory.innerHTML = "";
+// SEND MESSAGE
 
-    chats.forEach(chat => {
-        const item = document.createElement("button");
+function sendMessage() {
+    const text = input.value.trim();
 
-        item.textContent = chat.title;
-        item.className = "history-item";
+    if (!text) return;
 
-        item.addEventListener("click", () => {
-            openChat(chat.id);
+    if (!currentChat) {
+        createNewChat();
+    }
+
+    const activeChat = currentChat;
+
+    addMessage(text, "user");
+
+    activeChat.messages.push({
+        text: text,
+        sender: "user"
+    });
+
+    if (activeChat.messages.length === 1) {
+        activeChat.title = text.slice(0, 20);
+    }
+
+    input.value = "";
+
+    saveChats();
+    updateChatHistory();
+
+    setTimeout(() => {
+        const answer =
+            "Я получил твоё сообщение. Логическое ядро NEXUS AI готовится к работе.";
+
+        addMessage(answer, "ai");
+
+        activeChat.messages.push({
+            text: answer,
+            sender: "ai"
         });
 
-        chatHistory.appendChild(item);
-    });
+        saveChats();
+    }, 500);
 }
 
-function openChat(id) {
-    currentChat = chats.find(chat => chat.id === id);
+// BUTTONS
 
-    chatArea.innerHTML = "";
+sendButton.addEventListener("click", sendMessage);
 
-    currentChat.messages.forEach(message => {
-        addMessage(message.text, message.sender);
-    });
-
-    welcome.style.display = "none";
-}
+input.addEventListener("keydown", event => {
+    if (event.key === "Enter") {
+        sendMessage();
+    }
+});
 
 newChatButton.addEventListener("click", createNewChat);
-// RESTORE SAVED CHATS
 
-function restoreChats() {
-    updateChatHistory();
+// RESTORE HISTORY
 
-    if (chats.length > 0) {
-        currentChat = chats[chats.length - 1];
+updateChatHistory();
 
-        openChat(currentChat.id);
-
-        console.log("NEXUS AI: История восстановлена.");
-    } else {
-        console.log("NEXUS AI: История пока пуста.");
-    }
+if (chats.length > 0) {
+    openChat(chats[chats.length - 1].id);
 }
 
-restoreChats();
-    updateChatHistory();
+// LOADING SCREEN
 
-    if (chats.length > 0) {
-        console.log("NEXUS AI: История чатов загружена.");
-    } else {
-        console.log("NEXUS AI: История пока пуста.");
-    }
-}
+if (splash && progress) {
+    let loading = 0;
 
-restoreChats();
-.history-row {
-    display: flex;
-    gap: 5px;
-    align-items: center;
-}
+    const timer = setInterval(() => {
+        loading += 2;
+        progress.style.width = loading + "%";
 
-.history-row .history-item {
-    flex: 1;
-    min-width: 0;
-}
+        if (loading >= 100) {
+            clearInterval(timer);
 
-.delete-chat {
-    width: 32px;
-    height: 38px;
-    background: #251722;
-    color: #FF6577;
-    border: 1px solid #63313D;
-    border-radius: 7px;
-    cursor: pointer;
-}
+            setTimeout(() => {
+                splash.style.opacity = "0";
 
-.delete-chat:hover {
-    background: #48202C;
-    border-color: #FF6577;
+                setTimeout(() => {
+                    splash.style.display = "none";
+                }, 600);
+            }, 400);
+        }
+    }, 50);
 }
