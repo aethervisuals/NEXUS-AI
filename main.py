@@ -1,46 +1,37 @@
 
 import tkinter as tk
 
-# NEXUS AI
-# Main application
+from interface.splash import SplashScreen
 
 root = tk.Tk()
-
 root.title("NEXUS AI")
 root.geometry("900x600")
-root.minsize(700, 450)
+root.configure(bg="#0B1020")
+root.withdraw()
 
-BG = "#0B1020"
-ACCENT = "#00D9FF"
-TEXT = "#EAF4FF"
 
-root.configure(bg=BG)
+def open_main_window():
+    root.deiconify()
 
-title = tk.Label(
-    root,
-    text="NEXUS AI",
-    font=("Arial", 32, "bold"),
-    fg=ACCENT,
-    bg=BG
-)
-title.pack(pady=50)
+    title = tk.Label(
+        root,
+        text="NEXUS AI",
+        font=("Arial", 32, "bold"),
+        fg="#00D9FF",
+        bg="#0B1020"
+    )
+    title.pack(pady=50)
 
-status = tk.Label(
-    root,
-    text="AI CORE INITIALIZING...",
-    font=("Arial", 12),
-    fg=TEXT,
-    bg=BG
-)
-status.pack(pady=10)
+    info = tk.Label(
+        root,
+        text="Artificial Intelligence System",
+        font=("Arial", 14),
+        fg="#EAF4FF",
+        bg="#0B1020"
+    )
+    info.pack(pady=20)
 
-info = tk.Label(
-    root,
-    text="Artificial Intelligence System",
-    font=("Arial", 14),
-    fg="#8495B5",
-    bg=BG
-)
-info.pack(pady=20)
+
+splash = SplashScreen(root, open_main_window)
 
 root.mainloop()
