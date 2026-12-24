@@ -121,3 +121,66 @@ body {
         font-size: 22px;
     }
 }
+/* NEXUS AI CHAT ANIMATIONS */
+
+.messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.message {
+    max-width: 75%;
+    padding: 15px 20px;
+    border-radius: 12px;
+    line-height: 1.5;
+    animation: appear 0.3s ease;
+    overflow-wrap: anywhere;
+}
+
+.message.user {
+    align-self: flex-end;
+    background: #102B42;
+    border: 1px solid #00D9FF;
+}
+
+.message.ai {
+    align-self: flex-start;
+    background: #111A2B;
+    border: 1px solid #263D5A;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.messages::-webkit-scrollbar {
+    width: 5px;
+}
+
+.messages::-webkit-scrollbar-thumb {
+    background: #00D9FF;
+    border-radius: 10px;
+}
+
+.chat input:focus {
+    border-color: #00D9FF;
+    box-shadow: 0 0 12px #00D9FF30;
+}
+
+.chat button:hover {
+    box-shadow: 0 0 18px #00D9FF80;
+    transform: scale(1.05);
+    transition: 0.2s;
+}
