@@ -21,6 +21,40 @@ function sendMessage() {
 
     if (!text) return;
 
+    if (!currentChat) {
+        createNewChat();
+    }
+
+    addMessage(text, "user");
+
+    currentChat.messages.push({
+        text: text,
+        sender: "user"
+    });
+
+    if (currentChat.messages.length === 1) {
+        currentChat.title = text.slice(0, 20);
+        updateChatHistory();
+    }
+
+    input.value = "";
+
+    setTimeout(() => {
+        const answer =
+            "Я получил твоё сообщение. Логическое ядро NEXUS AI готовится к работе.";
+
+        addMessage(answer, "ai");
+
+        currentChat.messages.push({
+            text: answer,
+            sender: "ai"
+        });
+    }, 700);
+}
+    const text = input.value.trim();
+
+    if (!text) return;
+
     addMessage(text, "user");
     input.value = "";
 
