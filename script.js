@@ -119,7 +119,49 @@ function createNewChat() {
     chatArea.innerHTML = "";
     welcome.style.display = "none";
 
+    function updateChatHistory() {
+    chatHistory.innerHTML = "";
+
+    chats.forEach(chat => {
+        const item = document.createElement("div");
+        item.className = "history-row";
+
+        const openButton = document.createElement("button");
+        openButton.textContent = chat.title;
+        openButton.className = "history-item";
+
+        openButton.addEventListener("click", () => {
+            openChat(chat.id);
+        });
+
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "×";
+        deleteButton.className = "delete-chat";
+
+        deleteButton.addEventListener("click", () => {
+            deleteChat(chat.id);
+        });
+
+        item.appendChild(openButton);
+        item.appendChild(deleteButton);
+
+        chatHistory.appendChild(item);
+    });
+
+    localStorage.setItem("nexus_chats", JSON.stringify(chats));
+}
+
+function deleteChat(id) {
+    chats = chats.filter(chat => chat.id !== id);
+
+    if (currentChat && currentChat.id === id) {
+        currentChat = null;
+        chatArea.innerHTML = "";
+        welcome.style.display = "block";
+    }
+
     updateChatHistory();
+}
 }localStorage.setItem("nexus_chats", JSON.stringify(chats));
 
 function updateChatHistory() {
@@ -179,3 +221,28 @@ restoreChats();
 }
 
 restoreChats();
+.history-row {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+}
+
+.history-row .history-item {
+    flex: 1;
+    min-width: 0;
+}
+
+.delete-chat {
+    width: 32px;
+    height: 38px;
+    background: #251722;
+    color: #FF6577;
+    border: 1px solid #63313D;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.delete-chat:hover {
+    background: #48202C;
+    border-color: #FF6577;
+}
