@@ -39,3 +39,28 @@ input.addEventListener("keydown", (event) => {
         sendMessage();
     }
 });
+// NEXUS AI SYSTEM STARTUP
+
+const splash = document.getElementById("splash");
+const progress = document.getElementById("splash-progress");
+
+let loading = 0;
+
+const loadingTimer = setInterval(() => {
+    loading += 2;
+
+    progress.style.width = loading + "%";
+
+    if (loading >= 100) {
+        clearInterval(loadingTimer);
+
+        setTimeout(() => {
+            splash.style.opacity = "0";
+
+            setTimeout(() => {
+                splash.style.display = "none";
+            }, 600);
+
+        }, 400);
+    }
+}, 50);
