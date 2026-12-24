@@ -251,3 +251,41 @@ body {
     letter-spacing: 3px;
     color: #71849D;
 }
+/* NEXUS AI HISTORY DESIGN */
+
+#chat-history {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.history-item {
+    width: 100%;
+    padding: 12px;
+    background: #101A2B;
+    color: #AFC4DA;
+    border: 1px solid #263D5A;
+    border-radius: 8px;
+    text-align: left;
+    cursor: pointer;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: 0.2s;
+}
+
+.history-item:hover {
+    color: #00D9FF;
+    border-color: #00D9FF;
+    background: #14243A;
+}
+
+#new-chat {
+    transition: 0.2s;
+}
+
+#new-chat:hover {
+    background: #15334A;
+    box-shadow: 0 0 12px #00D9FF40;
+}
