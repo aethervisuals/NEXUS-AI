@@ -48,7 +48,7 @@ function sendMessage() {
         currentChat.messages.push({
             text: answer,
             sender: "ai"
-        });
+        });localStorage.setItem("nexus_chats", JSON.stringify(chats));
     }, 700);
 }
     const text = input.value.trim();
@@ -103,7 +103,7 @@ const loadingTimer = setInterval(() => {
 const newChatButton = document.getElementById("new-chat");
 const chatHistory = document.getElementById("chat-history");
 
-let chats = [];
+let chats = JSON.parse(localStorage.getItem("nexus_chats")) || [];
 let currentChat = null;
 
 function createNewChat() {
@@ -114,13 +114,13 @@ function createNewChat() {
     };
 
     chats.push(chat);
-    currentChat = chat;
+    currentChat = chat;localStorage.setItem("nexus_chats", JSON.stringify(chats));
 
     chatArea.innerHTML = "";
     welcome.style.display = "none";
 
     updateChatHistory();
-}
+}localStorage.setItem("nexus_chats", JSON.stringify(chats));
 
 function updateChatHistory() {
     chatHistory.innerHTML = "";
